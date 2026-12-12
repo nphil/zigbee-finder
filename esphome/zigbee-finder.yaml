@@ -1,0 +1,71 @@
+# Zigbee Finder: a handheld ESP32-C6 (or ESP32-H2) that listens to your Zigbee channel and tells
+# you how loudly one chosen device is heard. Pair it with the zigbee-finder-card in Home Assistant.
+#
+# Change `channel` and `pan_id` to match your Zigbee2MQTT network (Zigbee2MQTT > Settings >
+# Advanced > "Zigbee channel" and "Network ID (PAN ID)"). Leave out `pan_id` to hear every network.
+
+substitutions:
+  name: zigbee-finder
+  friendly_name: Zigbee Finder
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32-c6-devkitc-1
+  variant: esp32c6
+  framework:
+    type: esp-idf
+
+external_components:
+  - source: github://nphil/zigbee-finder@v0.1.0
+    components: [zigbee_finder]
+
+logger:
+  level: INFO
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+  encryption:
+    key: !secret zigbee_finder_api_key
+  actions:
+    # The card calls these. Each string may be a short address (0xFBB8) or an IEEE address.
+    - action: track
+      variables:
+        short_address: string
+        ieee_address: string
+      then:
+        - zigbee_finder.track:
+            id: finder
+            short_address: !lambda "return short_address;"
+            ieee_address: !lambda "return ieee_address;"
+    - action: stop
+      then:
+        - zigbee_finder.stop:
+            id: finder
+
+ota:
+  - platform: esphome
+
+zigbee_finder:
+  id: finder
+  channel: 25
+  pan_id: 0xBFC2
+  rssi:
+    name: Target RSSI
+  smoothed_rssi:
+    name: Smoothed RSSI
+  last_heard:
+    name: Last heard
+  frames_per_minute:
+    name: Frames per minute
+  status:
+    name: Status
+  nearby:
+    name: Near you
+  target:
+    name: Target

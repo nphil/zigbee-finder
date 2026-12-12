@@ -1,0 +1,5 @@
+node_modules/
+dev/dist/
+tests/host/test_main
+.esphome/
+*.log
