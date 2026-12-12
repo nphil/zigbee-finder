@@ -1,0 +1,23 @@
+{
+  "name": "zigbee-finder-card",
+  "version": "0.1.0",
+  "description": "Home Assistant card for the Zigbee Finder: pick a Zigbee2MQTT device and find it by signal strength",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --format=esm --platform=browser --target=es2021 --minify --legal-comments=none --outfile=dist/zigbee-finder-card.js",
+    "build:dev": "esbuild dev/app.ts --bundle --format=esm --platform=browser --target=es2021 --sourcemap --outfile=dev/dist/app.js",
+    "dev": "npm run build:dev && node dev/serve.mjs",
+    "test": "bun test test/",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lit": "^3.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.3"
+  }
+}

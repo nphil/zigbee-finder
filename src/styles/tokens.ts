@@ -1,3 +1,11 @@
+/** Lucent v2 structural tokens (the single token layer), copied from the Lucent aquarium card.
+ *
+ * Home Assistant is the host: its theme supplies every colour, font and the outer `ha-card`
+ * material, and this layer only maps them onto Lucent role names (`--lu-*`). Components read these
+ * tokens and never a raw colour, radius or duration. The only literal colours in this card are
+ * CONTENT: the warmer/colder gauge colours.
+ */
+import { css } from "lit";
 
 export const TOKENS_CSS = css`
   :host {
