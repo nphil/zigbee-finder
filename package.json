@@ -8,7 +8,7 @@
   "scripts": {
     "build": "esbuild src/main.ts --bundle --format=esm --platform=browser --target=es2021 --minify --legal-comments=none --outfile=dist/zigbee-finder-card.js",
     "build:dev": "esbuild dev/app.ts --bundle --format=esm --platform=browser --target=es2021 --sourcemap --outfile=dev/dist/app.js",
-    "dev": "npm run build:dev && node dev/serve.mjs",
+    "dev": "npm run build:dev && bun dev/serve.mjs",
     "test": "bun test test/",
     "typecheck": "tsc --noEmit"
   },
@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
+    "bun-types": "^1.4.5",
     "esbuild": "^0.24.2",
     "typescript": "^5.7.3"
   }

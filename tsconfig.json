@@ -20,7 +20,8 @@
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
     "types": [
-      "node"
+      "node",
+      "bun-types"
     ]
   },
   "include": [
