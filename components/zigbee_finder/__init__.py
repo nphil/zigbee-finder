@@ -100,7 +100,7 @@ CONFIG_SCHEMA = cv.All(
         }
     ).extend(cv.COMPONENT_SCHEMA),
     cv.only_on_esp32,
-    cv.only_with_esp_idf,
+    cv.only_with_framework("esp-idf"),
     only_on_variant(supported=[VARIANT_ESP32C6, VARIANT_ESP32H2]),
 )
 
