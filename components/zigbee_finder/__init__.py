@@ -28,6 +28,7 @@ from esphome.core import CORE
 
 CODEOWNERS = ["@nphil"]
 DEPENDENCIES = ["esp32"]
+AUTO_LOAD = ["sensor", "text_sensor"]
 
 CONF_CHANNEL = "channel"
 CONF_PAN_ID = "pan_id"
