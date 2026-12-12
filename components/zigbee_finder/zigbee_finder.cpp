@@ -12,8 +12,14 @@
 #include "esp_attr.h"
 #include "esp_ieee802154.h"
 #include "esp_timer.h"
+
+#if !CONFIG_IEEE802154_ENABLED
+#error "zigbee_finder needs CONFIG_IEEE802154_ENABLED (an ESP32-C6 or ESP32-H2 with the ieee802154 IDF component)"
+#endif
 #if defined(USE_WIFI) && CONFIG_ESP_COEX_SW_COEXIST_ENABLE
 #include "esp_coexist.h"
+#elif defined(USE_WIFI)
+#warning "Wi-Fi software coexistence is off: Wi-Fi traffic will make the 802.15.4 radio miss frames"
 #endif
 
 namespace esphome {
@@ -107,8 +113,9 @@ void ZigbeeFinder::setup() {
 void ZigbeeFinder::dump_config() {
   ESP_LOGCONFIG(TAG, "Zigbee Finder:");
   ESP_LOGCONFIG(TAG, "  Channel: %u", this->channel_);
-  if (this->pan_filter_)
+  if (this->pan_filter_) {
     ESP_LOGCONFIG(TAG, "  PAN ID filter: 0x%04X", this->pan_id_);
+  }
   ESP_LOGCONFIG(TAG, "  Smoothing: %u ms", static_cast<unsigned>(this->smoothing_ms_));
   ESP_LOGCONFIG(TAG, "  Hearing timeout: %u ms", static_cast<unsigned>(this->hearing_timeout_ms_));
   LOG_SENSOR("  ", "Target RSSI", this->rssi_);
